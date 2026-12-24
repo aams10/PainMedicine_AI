@@ -1,5 +1,6 @@
 """Make the patient version in docs/ from the full viewer: clinician parts removed, plain wording. Run after any change to the full viewer."""
 import os,re,shutil
+NAME='Shravan Kumar Tirunagari' # shown under the title and in the footer
 H=os.path.dirname(os.path.abspath(__file__));F=os.path.join(H,'..');D=os.path.join(H,'..','..','docs')
 s=open(F+'/app.js',encoding='utf-8').read()
 def r(a,b):
@@ -44,7 +45,7 @@ open(D+'/app.js','w',encoding='utf-8').write(s)
 for f in('data/index.js','data/mesh.js','data/volume.js','vendor/three.min.js','vendor/three-LICENSE.txt'): shutil.copy(F+'/'+f,D+'/'+f)
 h=open(F+'/index.html',encoding='utf-8').read()
 css=h[h.index('<style>')+7:h.index('</style>')]
-css+="""html,body{height:auto}header p{margin:0;flex-basis:100%;color:var(--soft)}
+css+="""html,body{height:auto}header p{margin:0;flex-basis:100%;color:var(--soft)}header .by{color:var(--ink)}
 main{height:min(78vh,760px);flex:none}
 #info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #info section{padding:28px clamp(16px,3vw,36px)}#info h2{font-size:24px}#info ul{padding-left:20px;margin:10px 0}#info li{margin:6px 0}
@@ -68,6 +69,7 @@ html=f"""<!DOCTYPE html>
 <h1>Explore your lower back</h1>
 <nav id="modes" aria-label="Picture type"></nav>
 <label id="cmpL">Compare with <select id="cmp"></select></label>
+<p class="by">By <b>{NAME}</b></p>
 <p>Turn the spine, tap a part to learn its name, and see where back pain can come from. <a href="#urgent">When to get urgent help</a></p>
 </header>
 <main id="main">
@@ -92,6 +94,7 @@ html=f"""<!DOCTYPE html>
 <ul><li>What do you think is causing my pain?</li><li>Do I need a scan? How would it help?</li><li>What are my options, and what are the benefits and risks of each?</li><li>What can I do at home to stay active?</li></ul></section>
 </div>
 <footer>
+<p>Provided by {NAME}.</p>
 <p><b>For general education only.</b> This page cannot diagnose you and does not replace advice from your own doctor. The model shows one healthy adult spine; yours may look different. The X-ray, CT and MRI pictures are made by computer from the model. They are not real scans.</p>
 <p>3D model adapted from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) and BodyParts3D, The Database Center for Life Science. It was cropped and simplified, and some muscles, discs and nerve coverings were reshaped. This version is shared under the same licence.</p>
 </footer>
