@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explore your lower back</title>
+<meta name="claude:search" content="Patient education page about the lower back. Turn a 3D lumbar spine, tap parts to name them, see where back pain can come from, and view matching computer-made X-ray, CT and MRI pictures. Includes when to get urgent help and questions to ask at an appointment.">
+<meta name="description" content="See how your lower back works with a 3D spine you can turn and tap. For general education only.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191210);--ink:light-dark(#241411,#f6ebe4);--soft:light-dark(#6d5650,#c0a89e);--line:light-dark(#e5d8d2,#3d2d28);--fill:light-dark(#f7eeea,#291d19);--red:light-dark(#b3261e,#ff8a75);--on:light-dark(#fff,#2a0d08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px 16px}
+h1{font-size:21px;line-height:1.1;margin:0;font-weight:700}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--fill)}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#modes{display:flex;gap:6px;overflow-x:auto;padding:2px}#modes button{flex:none}
+#cmpL{display:flex;align-items:center;gap:8px;margin-left:auto}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:0}
+#stage{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:#000;min-height:0}
+.pane{position:relative;overflow:hidden;background:#1b110f}
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.cap{position:absolute;left:12px;top:10px;right:12px;color:#fff;font-size:14px;line-height:1.35;pointer-events:none;text-shadow:0 1px 3px #000,0 0 6px #000}
+.cap b{font-size:17px;display:block}
+.toon .cap{color:#3a1a12;text-shadow:none}
+.tag{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;background:#fffaf6;color:#2a1512;border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.4}
+.tag b{display:block;font-size:17px}.tag:empty{display:none}
+aside{overflow-y:auto;padding:4px 18px 24px;border-left:1px solid var(--line)}
+aside section{padding:14px 0;border-bottom:1px solid var(--line)}
+aside section:last-child{border:0}
+h2{font-size:17px;margin:0 0 8px;line-height:1.2}
+aside p{margin:8px 0;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row button{padding:6px 10px}#panel>section:first-child .row button{flex:1 1 0;padding:6px 4px}
+label.sl{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:8px;align-items:center;min-height:44px;font-size:15px}
+label.sl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+label.ck{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.cks{display:grid;grid-template-columns:1fr 1fr}
+.note{color:var(--soft);font-size:14px}
+ol{margin:8px 0;padding-left:20px;font-size:15px}li{margin:5px 0}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#fff;background:#1b110f;z-index:5;padding:20px}
+#bar{width:min(280px,70vw);height:8px;border-radius:4px;background:#50342d}#bar i{display:block;height:100%;width:4%;border-radius:4px;background:#ff8a75}
+#wrap{position:relative;display:grid;min-height:0}
+[hidden]{display:none!important}
+@media(max-width:860px){html,body{height:auto}main{display:block}#wrap{height:62vh;height:62svh;position:sticky;top:0;z-index:2}.two #wrap{height:78svh}.two #stage{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}aside{border:0}#cmpL{margin-left:0}}
+:fullscreen{background:var(--bg)}
+html,body{height:auto}header p{margin:0;flex-basis:100%;color:var(--soft)}
+main{height:min(78vh,760px);flex:none}
+#info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#info section{padding:28px clamp(16px,3vw,36px)}#info h2{font-size:24px}#info ul{padding-left:20px;margin:10px 0}#info li{margin:6px 0}
+#info .urgent{background:var(--red);color:var(--on)}#info a{color:inherit}
+footer{padding:18px clamp(16px,3vw,36px) 32px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer p{max-width:78ch;margin:8px 0}footer a{color:inherit}
+@media(max-width:860px){main{height:auto}#wrap{position:relative;height:58svh}#info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Explore your lower back</h1>
+<nav id="modes" aria-label="Picture type"></nav>
+<label id="cmpL">Compare with <select id="cmp"></select></label>
+<p>Turn the spine, tap a part to learn its name, and see where back pain can come from. <a href="#urgent">When to get urgent help</a></p>
+</header>
+<main id="main">
+<div id="wrap"><div id="stage"></div><div id="load"><strong id="loadT">Loading the spine</strong><div id="bar"><i></i></div></div></div>
+<aside id="panel" aria-label="Controls"></aside>
+</main>
+<div id="info">
+<section class="urgent" id="urgent"><h2>When to get urgent help</h2>
+<p>Go to an emergency department now if you have back pain with any of these new problems:</p>
+<ul><li>Numbness around your genitals, bottom or inner thighs</li><li>Trouble passing urine, or loss of bladder or bowel control</li><li>Weakness or numbness in both legs, or weakness that is getting worse</li><li>Back pain after a serious accident</li></ul>
+<p>In the UAE, call <b>998</b> for an ambulance.</p>
+<p>See a doctor soon if you also have a fever, weight loss you cannot explain, or have had cancer.</p></section>
+<section><h2>A scan is only part of the story</h2>
+<p>Worn or bulging discs are common, even in people with no back pain. They become more common with age.</p>
+<p>In one large review of people <b>without</b> back pain, scans showed worn discs in about 4 in 10 people aged 20, and in more than 9 in 10 people aged 80.</p>
+<p>So a change on your scan may not be the cause of your pain. Your doctor looks at your symptoms, your examination and your scan together.</p>
+<p><a href="https://doi.org/10.3174/ajnr.A4173" target="_blank" rel="noopener">Read the review (Brinjikji and others, 2015)</a></p></section>
+<section><h2>Before your appointment</h2>
+<p>Write down:</p>
+<ul><li>Where you feel the pain, and if it goes into your leg</li><li>What makes it better or worse</li><li>The medicines you take</li></ul>
+<p>You could ask:</p>
+<ul><li>What do you think is causing my pain?</li><li>Do I need a scan? How would it help?</li><li>What are my options, and what are the benefits and risks of each?</li><li>What can I do at home to stay active?</li></ul></section>
+</div>
+<footer>
+<p><b>For general education only.</b> This page cannot diagnose you and does not replace advice from your own doctor. The model shows one healthy adult spine; yours may look different. The X-ray, CT and MRI pictures are made by computer from the model. They are not real scans.</p>
+<p>3D model adapted from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) and BodyParts3D, The Database Center for Life Science. It was cropped and simplified, and some muscles, discs and nerve coverings were reshaped. This version is shared under the same licence.</p>
+</footer>
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

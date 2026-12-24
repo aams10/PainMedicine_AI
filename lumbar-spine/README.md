@@ -19,3 +19,7 @@ Anatomy adapted from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-an
 ## Rebuilding the data
 
 Needs Python 3.13 with `bpy numpy scipy numba scikit-image`. Unzip `Z-Anatomy.zip` from the source repository, then from a working folder run the scripts in `build/` in this order: `extract.py <unzipped folder>`, `voxel.py`, `fix.py`, `mesh.py`, `lm.py`, `pack.py`. Test with `node build/test.js <any image, 960 px wide>` (needs Playwright).
+
+## Patient version
+
+`docs/` holds a separate patient page with plain wording and no ultrasound guide or image upload. It is made from this viewer by `python3 build/patient.py`; edit that script, not `docs/`. To host only the patient page, set GitHub Pages to the `/docs` folder.
